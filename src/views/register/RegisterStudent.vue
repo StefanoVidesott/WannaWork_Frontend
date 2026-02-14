@@ -1,0 +1,157 @@
+<script setup>
+import { ref, computed, onMounted } from 'vue';
+import axios from 'axios';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+const institutions = ref([]);
+const loadingInstitutions = ref(true);
+const isLoadingSubmit = ref(false);
+
+const errorMessage = ref('');
+const successMessage = ref('');
+
+const form = ref({
+  name: '', 
+  surname: '', 
+  email: '', 
+  education: '', 
+  educationYear: 1,
+  password: '', 
+  confirmPassword: '', 
+  privacy: false
+});
+
+const isLongEnough = computed(() => form.value.password.length >= 12);
+const passwordsMatch = computed(() => 
+  form.value.password === form.value.confirmPassword && form.value.password !== ''
+);
+
+const fetchInstitutions = async () => {
+  try {
+    loadingInstitutions.value = true;
+    const response = await axios.get('/educations');
+    if (response.data && response.data.success) {
+      institutions.value = response.data.data; 
+    }
+  } catch (err) {
+    console.error("Errore nel caricamento degli istituti:", err);
+    errorMessage.value = "Impossibile caricare gli istituti di istruzione.";
+  } finally {
+    loadingInstitutions.value = false;
+  }
+};
+
+const submitRegister = async () => {
+  if (!isLongEnough.value || !passwordsMatch.value || !form.value.privacy) return;
+  
+  isLoadingSubmit.value = true;
+  errorMessage.value = '';
+  successMessage.value = '';
+
+  try {
+    await axios.post('/students/registration', form.value);
+    
+    successMessage.value = "Registrazione completata! Controlla la tua email per attivare l'account.";
+    
+    // Reindirizza al login dopo 10 secondi
+    setTimeout(() => {
+      router.push('/');
+    }, 10000);
+    
+  } catch (err) {
+    errorMessage.value = err.response?.data?.message || "Errore durante la registrazione";
+  } finally {
+    isLoadingSubmit.value = false;
+  }
+};
+
+onMounted(() => {
+  fetchInstitutions();
+});
+</script>
+
+<template>
+  <div class="min-h-screen bg-base-200 py-10 px-4">
+    <div class="max-w-2xl mx-auto card bg-base-100 shadow-xl">
+      <form @submit.prevent="submitRegister" class="card-body">
+        <h2 class="card-title text-2xl mb-4 text-primary">Registrazione Studente</h2>
+        
+        <div v-if="successMessage" class="alert alert-success shadow-lg mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span>{{ successMessage }}</span>
+        </div>
+        
+        <div v-if="errorMessage" class="alert alert-error shadow-lg mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="form-control">
+            <label class="label"><span class="label-text">Nome</span></label>
+            <input v-model="form.name" type="text" placeholder="Mario" class="input input-bordered" required />
+          </div>
+          <div class="form-control">
+            <label class="label"><span class="label-text">Cognome</span></label>
+            <input v-model="form.surname" type="text" placeholder="Rossi" class="input input-bordered" required />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label class="label"><span class="label-text">Email Universitaria / Personale</span></label>
+          <input v-model="form.email" type="email" placeholder="mario.rossi@studenti.unitn.it" class="input input-bordered" required />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="form-control md:col-span-2">
+            <label class="label">
+              <span class="label-text">Istituto / Facoltà</span>
+              <span v-if="loadingInstitutions" class="loading loading-spinner loading-xs"></span>
+            </label>
+            <select v-model="form.education" class="select select-bordered" :disabled="loadingInstitutions" required>
+              <option disabled value="">{{ loadingInstitutions ? 'Caricamento...' : 'Seleziona istituto' }}</option>
+              <option v-for="inst in institutions" :key="inst._id" :value="inst._id">
+                {{ inst.name }}
+              </option>
+            </select>
+          </div>
+          <div class="form-control">
+            <label class="label"><span class="label-text">Anno Corso</span></label>
+            <input v-model="form.educationYear" type="number" min="1" max="6" class="input input-bordered" required />
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label class="label"><span class="label-text font-bold">Password</span></label>
+          <input v-model="form.password" type="password" placeholder="Minimo 12 caratteri" class="input input-bordered" 
+                 :class="{'input-success': isLongEnough, 'input-error': (form.password && !isLongEnough)}" />
+          
+          <div class="text-xs mt-1 flex flex-col gap-1">
+             <span :class="isLongEnough ? 'text-success' : 'text-error'">
+               {{ isLongEnough ? '✓ Lunghezza sufficiente' : '✗ Inserisci almeno 12 caratteri' }}
+             </span>
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label class="label"><span class="label-text">Conferma Password</span></label>
+          <input v-model="form.confirmPassword" type="password" placeholder="Ripeti password" class="input input-bordered" 
+                 :class="{'input-success': passwordsMatch, 'input-error': form.confirmPassword && !passwordsMatch}" />
+        </div>
+
+        <div class="form-control mt-4">
+          <label class="label cursor-pointer justify-start gap-3">
+            <input v-model="form.privacy" type="checkbox" class="checkbox checkbox-primary" required />
+            <span class="label-text">Accetto il <a href="#" class="link link-primary">trattamento dei dati</a></span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-6 w-full" :disabled="!isLongEnough || !passwordsMatch || !form.privacy || isLoadingSubmit">
+          <span v-if="isLoadingSubmit" class="loading loading-spinner"></span>
+          {{ isLoadingSubmit ? 'Creazione in corso...' : 'Crea Account Studente' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</template>
