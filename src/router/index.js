@@ -5,6 +5,7 @@ import LoginView from '../views/LoginView.vue';
 import SelectionView from '../views/register/SelectionView.vue';
 import RegisterStudent from '../views/register/RegisterStudent.vue';
 import RegisterEmployer from '../views/register/RegisterEmployer.vue';
+import PrivacyPolicyView from '../views/PrivacyPolicyView.vue';
 import VerifyEmailView from '../views/auth/VerifyEmailView.vue';
 
 import EmployerDashboard from '../views/employer/EmployerDashboard.vue';
@@ -25,6 +26,7 @@ const routes = [
     { path: '/register', component: SelectionView },
     { path: '/register/student', component: RegisterStudent },
     { path: '/register/employer', component: RegisterEmployer },
+    { path: '/privacy-policy', component: PrivacyPolicyView },
     { path: '/verify-email', component: VerifyEmailView },
     
     { 
