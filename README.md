@@ -40,7 +40,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 ### 2. Clone and Install
 Clone the repository and install the required NPM packages:
 ```bash
-git clone [https://github.com/StefanoVidesott/WannaWork_Frontend.git](https://github.com/StefanoVidesott/WannaWork_Frontend.git)
+git clone https://github.com/StefanoVidesott/WannaWork_Frontend.git
 cd WannaWork_Frontend
 npm install
 ```
