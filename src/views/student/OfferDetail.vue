@@ -254,7 +254,7 @@ onMounted(initData);
 
                 <div class="card bg-base-100 shadow-lg">
                     <div class="card-body">
-                        <h2 class="card-title text-xl border-b pb-4 mb-4 flex items-center gap-2 text-gray-700">
+                        <h2 class="card-title text-xl border-b pb-4 mb-4 flex items-center gap-2 text-gray-400">
                             Descrizione del Ruolo
                         </h2>
                         <div class="prose max-w-none text-gray-600 whitespace-pre-line leading-relaxed text-justify">
@@ -265,7 +265,7 @@ onMounted(initData);
 
                 <div v-if="offer.desiredSkills && offer.desiredSkills.length" class="card bg-base-100 shadow-lg">
                     <div class="card-body">
-                        <h2 class="card-title text-xl border-b pb-4 mb-4 flex items-center gap-2 text-gray-700">
+                        <h2 class="card-title text-xl border-b pb-4 mb-4 flex items-center gap-2 text-gray-400">
                             Competenze Richieste
                         </h2>
                         <div class="flex flex-wrap gap-3">
@@ -278,7 +278,7 @@ onMounted(initData);
             </div>
 
             <div class="lg:col-span-1 flex flex-col gap-6">
-                <div class="card bg-base-100 shadow-lg border-t-4 border-secondary sticky top-24">
+                <div class="card bg-base-100 shadow-lg border-t-4 border-primary sticky top-24">
                     <div class="card-body p-6">
                         <h3 class="font-bold text-gray-400 text-xs uppercase mb-6 tracking-wider border-b pb-2">Dettagli Offerta</h3>
                         <div class="space-y-6">
