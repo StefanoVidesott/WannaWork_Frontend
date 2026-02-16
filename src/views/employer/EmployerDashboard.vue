@@ -38,16 +38,16 @@ const openDeleteModal = (offer) => {
 
 const confirmDelete = async () => {
   if (!deleteReason.value) return;
-  
+
   isDeleting.value = true;
   try {
     await axios.delete(`/offers/${offerToDelete.value._id}`, {
-      data: { 
+      data: {
         reason: deleteReason.value,
         otherReason: deleteReason.value === 'Altro' ? otherReason.value : null
       }
     });
-    
+
     offers.value = offers.value.filter(o => o._id !== offerToDelete.value._id);
     isDeleteModalOpen.value = false;
   } catch (err) {
@@ -62,11 +62,11 @@ onMounted(fetchMyOffers);
 
 <template>
   <div class="min-h-screen bg-base-200 pb-12">
-    
+
     <EmployerNavbar />
 
     <div class="container mx-auto px-4 max-w-6xl mt-8">
-      
+
       <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
         <div>
           <h1 class="text-3xl font-bold text-base-content">Dashboard Aziendale</h1>
@@ -96,22 +96,22 @@ onMounted(fetchMyOffers);
               <th class="rounded-tl-xl">Posizione</th>
               <th>Data</th>
               <th>Status</th>
-              <th>Candidature</th> 
+              <th>Candidature</th>
               <th class="text-right rounded-tr-xl">Azioni</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="offer in offers" :key="offer._id" class="hover group transition-colors">
-              
+
               <td>
                 <div class="font-bold text-lg">{{ offer.position }}</div>
                 <div class="text-xs text-gray-500">{{ offer.contractType }} • {{ offer.workLocation }}</div>
               </td>
-              
+
               <td class="text-sm font-mono">
                 {{ new Date(offer.createdAt).toLocaleDateString() }}
               </td>
-              
+
               <td>
                 <div class="badge badge-sm gap-1" :class="getStatusBadge(offer.status)">
                    {{ offer.status }}
@@ -119,7 +119,7 @@ onMounted(fetchMyOffers);
               </td>
 
               <td>
-                <router-link 
+                <router-link
                   :to="`/dashboard/employer/offers/${offer._id}/candidates`"
                   class="badge badge-primary badge-outline gap-2 p-3 hover:bg-primary hover:text-white transition-all cursor-pointer"
                 >
@@ -127,19 +127,19 @@ onMounted(fetchMyOffers);
                   <span class="font-bold">{{ offer.applicationCount || 0 }}</span> Ricevute
                 </router-link>
               </td>
-              
+
               <td class="text-right">
                 <div class="join">
-                  <router-link 
-                    :to="`/dashboard/employer/offers/${offer._id}/edit`" 
-                    class="btn btn-sm btn-ghost join-item tooltip" 
+                  <router-link
+                    :to="`/dashboard/employer/offers/${offer._id}/edit`"
+                    class="btn btn-sm btn-ghost join-item tooltip"
                     data-tip="Modifica"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                   </router-link>
-                  
-                  <button 
-                    @click="openDeleteModal(offer)" 
+
+                  <button
+                    @click="openDeleteModal(offer)"
                     class="btn btn-sm btn-ghost text-error join-item tooltip"
                     data-tip="Elimina"
                   >
@@ -179,8 +179,8 @@ onMounted(fetchMyOffers);
 
           <div class="modal-action">
             <button @click="isDeleteModalOpen = false" class="btn btn-ghost" :disabled="isDeleting">Annulla</button>
-            <button @click="confirmDelete" 
-                    class="btn btn-error" 
+            <button @click="confirmDelete"
+                    class="btn btn-error"
                     :disabled="!deleteReason || (deleteReason === 'Altro' && !otherReason) || isDeleting">
                 {{ isDeleting ? 'Eliminazione...' : 'Elimina Definitivamente' }}
             </button>
@@ -190,6 +190,6 @@ onMounted(fetchMyOffers);
         <button @click="isDeleteModalOpen = false">close</button>
       </form>
     </dialog>
-    
+
   </div>
 </template>

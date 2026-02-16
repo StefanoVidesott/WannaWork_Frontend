@@ -31,7 +31,7 @@ const fetchProfile = async () => {
 const handleNotFound = () => {
   errorMsg.value = "Profilo non più disponibile o rimosso dallo studente.";
   countdown.value = 3;
-  
+
   const interval = setInterval(() => {
     countdown.value--;
     if (countdown.value <= 0) {
@@ -59,7 +59,7 @@ onMounted(fetchProfile);
     <EmployerNavbar />
 
     <div class="container mx-auto px-4 max-w-5xl mt-8">
-      
+
       <div class="mb-6">
         <button @click="router.back()" class="btn btn-ghost btn-sm px-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
@@ -78,15 +78,15 @@ onMounted(fetchProfile);
       </div>
 
       <div v-else-if="profile" class="card bg-base-100 shadow-xl border border-base-200 overflow-hidden">
-        
+
         <div class="bg-gradient-to-r from-primary to-secondary p-8 text-primary-content flex flex-col md:flex-row items-center md:items-start gap-6 relative">
-          
+
           <div class="avatar shadow-2xl rounded-full border-4 border-base-100">
             <div class="w-32 rounded-full bg-white">
               <img :src="avatarUrl" alt="Avatar Studente" />
             </div>
           </div>
-          
+
           <div class="flex-1 text-center md:text-left mt-2">
             <h1 class="text-4xl font-extrabold mb-1">{{ profile.student.name }} {{ profile.student.surname }}</h1>
             <p class="text-primary-content/80 text-lg flex items-center justify-center md:justify-start gap-2 mb-1">
@@ -109,7 +109,7 @@ onMounted(fetchProfile);
 
         <div class="card-body p-8">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            
+
             <div class="space-y-8">
               <section>
                 <h2 class="text-2xl font-bold flex items-center gap-2 mb-4 text-base-content border-b pb-2">
@@ -141,7 +141,7 @@ onMounted(fetchProfile);
                 <h2 class="text-2xl font-bold flex items-center gap-2 mb-4 text-base-content border-b pb-2">
                   ⏱️ Disponibilità
                 </h2>
-                
+
                 <div class="stats shadow w-full border border-base-300 bg-primary/5 text-primary-content">
                   <div class="stat">
                     <div class="stat-figure text-primary">
@@ -174,7 +174,7 @@ onMounted(fetchProfile);
           </div>
         </div>
       </div>
-      
+
     </div>
   </div>
 </template>

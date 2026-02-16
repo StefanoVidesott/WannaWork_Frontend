@@ -63,7 +63,6 @@ const submitRegister = async () => {
 
     successMessage.value = "Registrazione completata! Controlla l'email aziendale per attivare l'account.";
 
-    // Reindirizza al login dopo 5 secondi
     setTimeout(() => {
       router.push('/');
     }, 5000);
@@ -97,12 +96,12 @@ const submitRegister = async () => {
           <input v-model="form.companyName" type="text" placeholder="Es. Pizzeria da Mario" class="input input-bordered" required />
         </div>
 
-        <div class="form-control">
+        <div class="form-control mt-2">
           <label class="label"><span class="label-text">Email Aziendale*</span></label>
           <input v-model="form.email" type="email" placeholder="info@azienda.it" class="input input-bordered" required />
         </div>
 
-        <div class="form-control">
+        <div class="form-control mt-2">
           <label class="label"><span class="label-text">Sede Principale* (Indirizzo completo)</span></label>
           <input v-model="form.headquarters" type="text" placeholder="Via Belenzani 1, 38122 Trento"
                  class="input input-bordered" :class="{'input-error': form.headquarters && !isHeadquartersValid}" required />
@@ -111,7 +110,7 @@ const submitRegister = async () => {
           </label>
         </div>
 
-        <div class="form-control">
+        <div class="form-control mt-2">
           <label class="label"><span class="label-text">Sito Web (Opzionale)</span></label>
           <input v-model="form.website" type="url" placeholder="https://www.azienda.it"
                  class="input input-bordered" :class="{'input-error': form.website && !isUrlValid}" />

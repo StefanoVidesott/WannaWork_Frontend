@@ -19,7 +19,7 @@ const loading = ref(true);
 const errorMsg = ref('');
 
 const checkingStatus = ref(true);
-const hasApplied = ref(false); 
+const hasApplied = ref(false);
 const applicationStatus = ref(null);
 const appliedDate = ref(null);
 
@@ -33,11 +33,11 @@ const initData = async () => {
   checkingStatus.value = true;
   try {
     const { id } = route.params;
-    
+
 
     const resOffer = await axios.get(`/offers/${id}`);
     offer.value = resOffer.data.data;
-    
+
 
     await Promise.all([
         checkApplicationStatus(),
@@ -80,12 +80,12 @@ const getCompanyLogo = (name) => {
     return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0D8ABC&color=fff&bold=true&size=128`;
 };
 
-const openApplyModal = () => { 
-    applyModal.value.showModal(); 
+const openApplyModal = () => {
+    applyModal.value.showModal();
 };
 
-const openWithdrawModal = () => { 
-    withdrawModal.value.showModal(); 
+const openWithdrawModal = () => {
+    withdrawModal.value.showModal();
 };
 
 const goToProfile = () => {
@@ -98,10 +98,10 @@ const submitApplication = async () => {
     await axios.post('/applications/apply', {
       offerId: offer.value._id
     });
-    
+
     await checkApplicationStatus();
     await checkCanApply();
-    
+
     applyModal.value.close();
   } catch (err) {
     alert(err.response?.data?.message || "Errore invio.");
@@ -114,9 +114,9 @@ const withdrawApplication = async () => {
   processing.value = true;
   try {
     await axios.patch(`/applications/offer/${offer.value._id}/withdraw`, {});
-    
+
     await checkApplicationStatus();
-    await checkCanApply(); 
+    await checkCanApply();
     withdrawModal.value.close();
   } catch (err) {
     alert(err.response?.data?.message || "Errore ritiro.");
@@ -137,7 +137,7 @@ onMounted(initData);
     <StudentNavbar />
 
     <div class="container mx-auto px-4 max-w-6xl">
-      
+
       <button @click="goBack" class="btn btn-ghost btn-sm gap-2 mb-4 pl-0 hover:bg-transparent hover:text-primary">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
         Torna alle offerte
@@ -157,11 +157,11 @@ onMounted(initData);
       </div>
 
       <div v-else-if="offer" class="animate-fade-in-up">
-        
+
         <div class="card bg-base-100 shadow-xl mb-6 border-l-8 border-primary relative overflow-hidden">
           <div class="card-body p-6 md:p-8">
             <div class="flex flex-col md:flex-row justify-between items-start gap-6 relative z-10">
-              
+
               <div class="flex-1">
                 <div class="flex items-center gap-3 mb-3">
                     <span class="badge badge-primary badge-outline font-bold uppercase text-xs tracking-wide">{{ offer.contractType }}</span>
@@ -170,7 +170,7 @@ onMounted(initData);
                         Pubblicata {{ relativeTime(offer.createdAt) }}
                     </span>
                 </div>
-                
+
                 <div class="flex items-center gap-4 mb-4">
                     <div class="avatar">
                         <div class="w-16 h-16 rounded-xl shadow-md ring ring-primary ring-offset-base-100 ring-offset-2">
@@ -182,7 +182,7 @@ onMounted(initData);
                         <h2 class="text-lg text-gray-600 font-medium">{{ offer.employer?.companyName }}</h2>
                     </div>
                 </div>
-                
+
                 <div class="text-sm text-gray-500 flex items-center gap-4">
                    <span class="flex items-center gap-1">
                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
@@ -193,32 +193,32 @@ onMounted(initData);
 
               <div class="card bg-base-200 p-5 w-full md:w-auto min-w-[280px] shadow-inner text-center">
                 <div v-if="checkingStatus" class="loading loading-spinner text-primary"></div>
-                
+
                 <div v-else class="flex flex-col gap-3">
-                    
+
                     <div v-if="hasApplied" class="w-full">
                         <div class="alert alert-success py-2 text-sm font-bold flex justify-center mb-3 shadow-sm">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
                             Candidatura Inviata
                         </div>
-                        
-                        <button 
+
+                        <button
                             v-if="applicationStatus === 'pending'"
                             @click="openWithdrawModal"
                             class="btn btn-outline btn-error btn-xs w-full hover:bg-error hover:text-white"
                         >
                             Ritira Candidatura
                         </button>
-                        
+
                         <div v-else class="badge badge-neutral w-full py-3">
                             Stato: {{ applicationStatus?.toUpperCase() }}
                         </div>
                         <p class="text-[10px] text-gray-500 mt-2">Inviata il {{ formatDate(appliedDate) }}</p>
                     </div>
 
-                    <button 
+                    <button
                         v-else-if="canApply"
-                        @click="openApplyModal" 
+                        @click="openApplyModal"
                         class="btn btn-primary btn-lg w-full shadow-lg hover:scale-105 transition-transform"
                     >
                         Candidati Ora
@@ -249,9 +249,9 @@ onMounted(initData);
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
+
             <div class="lg:col-span-2 flex flex-col gap-6">
-                
+
                 <div class="card bg-base-100 shadow-lg">
                     <div class="card-body">
                         <h2 class="card-title text-xl border-b pb-4 mb-4 flex items-center gap-2 text-gray-700">
@@ -340,7 +340,7 @@ onMounted(initData);
         <p class="text-sm text-gray-500">
             Il datore di lavoro riceverà una notifica immediata e potrà visualizzare il tuo profilo di disponibilità completo.
         </p>
-        
+
         <div class="modal-action">
           <form method="dialog">
             <button class="btn btn-ghost" :disabled="processing">Annulla</button>
@@ -358,7 +358,7 @@ onMounted(initData);
         <h3 class="font-bold text-lg text-error">⚠ Attenzione</h3>
         <p class="py-4 font-bold">Vuoi ritirare la tua candidatura per {{ offer?.position }}?</p>
         <p class="text-sm text-gray-500 mb-4">L'azione è irreversibile e il datore verrà notificato.</p>
-        
+
         <div class="modal-action">
           <form method="dialog">
             <button class="btn btn-ghost" :disabled="processing">Annulla</button>

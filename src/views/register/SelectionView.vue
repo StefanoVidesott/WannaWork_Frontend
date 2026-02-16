@@ -3,7 +3,7 @@
     <div class="hero-content text-center flex-col">
       <h1 class="text-4xl font-bold mb-8">Benvenuto su WannaWork</h1>
       <p class="mb-8">Seleziona il tipo di profilo che vuoi creare</p>
-      
+
       <div class="flex flex-col md:flex-row gap-6">
         <div class="card w-80 bg-base-100 shadow-xl hover:border-primary border-2 border-transparent transition-all">
           <figure class="px-10 pt-10 text-5xl">🎓</figure>

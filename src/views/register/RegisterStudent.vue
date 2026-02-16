@@ -54,7 +54,7 @@ const submitRegister = async () => {
   privacyError.value = false;
 
   if (!isLongEnough.value || !passwordsMatch.value) {
-    errorMessage.value = "Controlla di aver inserito una password valida e coincidente.";
+    errorMessage.value = "Controlla di aver compilato correttamente tutti i campi.";
     return;
   }
 
@@ -63,20 +63,19 @@ const submitRegister = async () => {
   successMessage.value = '';
 
   try {
-    await axios.post('/api/v1/students/registration', {
+    await axios.post('/students/registration', {
         ...form.value,
         privacy: form.value.privacy
     });
 
     successMessage.value = "Registrazione completata! Controlla la tua email per attivare l'account.";
 
-    // Reindirizza al login dopo 5 secondi
     setTimeout(() => {
       router.push('/');
     }, 5000);
 
   } catch (err) {
-    errorMessage.value = err.response?.data?.message || err.response?.data?.errors?.[0] || "Errore durante la registrazione";
+    errorMessage.value = err.response?.data?.message || err.response?.data?.errors?.[0] || "Errore durante la registrazione studente";
   } finally {
     isLoadingSubmit.value = false;
   }
@@ -105,24 +104,24 @@ onMounted(() => {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="form-control">
-            <label class="label"><span class="label-text">Nome</span></label>
+            <label class="label"><span class="label-text">Nome*</span></label>
             <input v-model="form.name" type="text" placeholder="Mario" class="input input-bordered" required />
           </div>
           <div class="form-control">
-            <label class="label"><span class="label-text">Cognome</span></label>
+            <label class="label"><span class="label-text">Cognome*</span></label>
             <input v-model="form.surname" type="text" placeholder="Rossi" class="input input-bordered" required />
           </div>
         </div>
 
-        <div class="form-control">
-          <label class="label"><span class="label-text">Email Universitaria / Personale</span></label>
+        <div class="form-control mt-2">
+          <label class="label"><span class="label-text">Email Universitaria / Personale*</span></label>
           <input v-model="form.email" type="email" placeholder="mario.rossi@studenti.unitn.it" class="input input-bordered" required />
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
           <div class="form-control md:col-span-2">
             <label class="label">
-              <span class="label-text">Istituto / Facoltà</span>
+              <span class="label-text">Istituto / Facoltà*</span>
               <span v-if="loadingInstitutions" class="loading loading-spinner loading-xs"></span>
             </label>
             <select v-model="form.education" class="select select-bordered" :disabled="loadingInstitutions" required>
@@ -133,30 +132,30 @@ onMounted(() => {
             </select>
           </div>
           <div class="form-control">
-            <label class="label"><span class="label-text">Anno Corso</span></label>
+            <label class="label"><span class="label-text">Anno Corso*</span></label>
             <input v-model="form.educationYear" type="number" min="1" max="6" class="input input-bordered" required />
           </div>
         </div>
 
-        <div class="form-control">
-          <label class="label"><span class="label-text font-bold">Password</span></label>
-          <input v-model="form.password" type="password" placeholder="Minimo 12 caratteri" class="input input-bordered"
-                 :class="{'input-success': isLongEnough, 'input-error': (form.password && !isLongEnough)}" />
-
-          <div class="text-xs mt-1 flex flex-col gap-1">
-             <span :class="isLongEnough ? 'text-success' : 'text-error'">
-               {{ isLongEnough ? '✓ Lunghezza sufficiente' : '✗ Inserisci almeno 12 caratteri' }}
-             </span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div class="form-control">
+            <label class="label"><span class="label-text font-bold">Password</span></label>
+            <input v-model="form.password" type="password" placeholder="Min 12 caratteri" class="input input-bordered"
+                   :class="{'input-success': isLongEnough, 'input-error': form.password && !isLongEnough}" required />
+          </div>
+          <div class="form-control">
+            <label class="label"><span class="label-text">Conferma Password</span></label>
+            <input v-model="form.confirmPassword" type="password" placeholder="Ripeti password" class="input input-bordered"
+                   :class="{'input-success': passwordsMatch, 'input-error': form.confirmPassword && !passwordsMatch}" required />
           </div>
         </div>
 
-        <div class="form-control">
-          <label class="label"><span class="label-text">Conferma Password</span></label>
-          <input v-model="form.confirmPassword" type="password" placeholder="Ripeti password" class="input input-bordered"
-                 :class="{'input-success': passwordsMatch, 'input-error': form.confirmPassword && !passwordsMatch}" />
+        <div class="text-xs mt-2 space-y-1">
+          <p :class="isLongEnough ? 'text-success' : 'text-error'">{{ isLongEnough ? '✓' : '✗' }} Almeno 12 caratteri</p>
+          <p :class="passwordsMatch ? 'text-success' : 'text-error'">{{ passwordsMatch ? '✓' : '✗' }} Le password coincidono</p>
         </div>
 
-        <div class="form-control mt-4">
+        <div class="form-control mt-6">
           <label class="cursor-pointer label justify-start gap-4 p-2 rounded-lg" :class="{'bg-error/10 border border-error': privacyError}">
             <input
               v-model="form.privacy"
@@ -166,9 +165,9 @@ onMounted(() => {
               @change="privacyError = false"
             />
             <span class="label-text" :class="{'text-error font-semibold': privacyError}">
-              Accetto il
+              Dichiaro di aver letto l'
               <router-link to="/privacy-policy" target="_blank" class="link link-primary font-bold hover:text-primary-focus">
-                trattamento dei dati e l'informativa privacy
+                Informativa Privacy
               </router-link>
             </span>
           </label>
@@ -179,7 +178,7 @@ onMounted(() => {
 
         <button type="submit" class="btn btn-primary mt-6 w-full" :disabled="!isLongEnough || !passwordsMatch || isLoadingSubmit">
           <span v-if="isLoadingSubmit" class="loading loading-spinner"></span>
-          {{ isLoadingSubmit ? 'Creazione in corso...' : 'Crea Account Studente' }}
+          {{ isLoadingSubmit ? 'Creazione in corso...' : 'Registra Studente' }}
         </button>
       </form>
     </div>

@@ -50,7 +50,7 @@ const hasUnsavedChanges = computed(() => {
 const loadData = async () => {
   try {
     loading.value = true;
-    
+
     const skillsRes = await axios.get('/skills');
     if (skillsRes.data.success) skillsList.value = skillsRes.data.data;
 
@@ -118,7 +118,7 @@ const handleSave = async () => {
   try {
     const url = isEditing.value ? `/availabilityProfile/${profile.value._id}` : '/availabilityProfile/create';
     const method = isEditing.value ? 'put' : 'post';
-    
+
     const res = await axios[method](url, form.value);
     profile.value = res.data.profile;
     isCreating.value = false;
@@ -136,7 +136,7 @@ const handleDeleteProfile = async () => {
 
   try {
     isDeleting.value = true;
-    
+
     const res = await axios.delete(`/availabilityProfile/${profile.value._id}`, {
       data: { password: confirmPassword.value }
     });
@@ -158,7 +158,7 @@ const handleDeleteProfile = async () => {
 
   <StudentNavbar />
 
-  <div class="p-6 max-w-4xl mx-auto min-h-screen">
+  <div class="p-6 max-w-4xl mx-auto">
     <div class="flex justify-between items-center mb-8">
       <h1 class="text-3xl font-bold">Gestione Profilo Disponibilità</h1>
       <router-link to="/dashboard/student" class="btn btn-ghost btn-sm">← Torna Dashboard</router-link>
@@ -166,7 +166,7 @@ const handleDeleteProfile = async () => {
 
     <div v-if="loading" class="flex flex-col items-center py-20">
       <span class="loading loading-ring loading-lg text-primary"></span>
-      <p class="mt-4 text-gray-500">Recupero informazioni profilo...</p>
+      <p class="mt-4 text-gray-400">Recupero informazioni profilo...</p>
     </div>
 
     <div v-else-if="!profile && !isCreating" class="hero bg-base-200 rounded-box p-10">
@@ -187,7 +187,7 @@ const handleDeleteProfile = async () => {
           </h2>
           <div v-if="hasUnsavedChanges" class="badge badge-warning gap-2">Modifiche non salvate</div>
         </div>
-        
+
         <div class="divider"></div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -206,7 +206,7 @@ const handleDeleteProfile = async () => {
           <select v-model="form.skills" multiple class="select select-bordered h-40 focus:ring-2">
             <option v-for="skill in skillsList" :key="skill._id" :value="skill._id">{{ skill.name }}</option>
           </select>
-          <label class="label"><span class="label-text-alt text-gray-500">Tieni premuto Ctrl (o Cmd) per selezionare più competenze.</span></label>
+          <label class="label"><span class="label-text-alt text-gray-400">Tieni premuto Ctrl (o Cmd) per selezionare più competenze.</span></label>
         </div>
 
         <div class="form-control mt-4">
@@ -245,7 +245,7 @@ const handleDeleteProfile = async () => {
         </h2>
         <div class="badge badge-secondary font-bold px-4 py-3">ATTIVO</div>
       </div>
-      
+
       <div class="card-body">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="stats stats-vertical shadow bg-base-200/50">
@@ -261,16 +261,16 @@ const handleDeleteProfile = async () => {
 
           <div class="md:col-span-2 space-y-4">
             <div>
-              <h3 class="font-bold text-gray-500 uppercase text-xs tracking-widest">Periodo Disponibilità</h3>
+              <h3 class="font-bold text-gray-400 uppercase text-xs tracking-widest">Periodo Disponibilità</h3>
               <p class="text-lg font-semibold">
-                {{ new Date(profile.availability.dataInizio).toLocaleDateString('it-IT') }} 
-                <span class="text-primary mx-2">→</span> 
+                {{ new Date(profile.availability.dataInizio).toLocaleDateString('it-IT') }}
+                <span class="text-primary mx-2">→</span>
                 {{ new Date(profile.availability.dataFine).toLocaleDateString('it-IT') }}
               </p>
             </div>
 
             <div>
-              <h3 class="font-bold text-gray-500 uppercase text-xs tracking-widest mb-2">Competenze</h3>
+              <h3 class="font-bold text-gray-400 uppercase text-xs tracking-widest mb-2">Competenze</h3>
               <div class="flex flex-wrap gap-2">
                 <span v-for="skill in profile.skills" :key="skill._id" class="badge badge-primary badge-outline font-medium">
                   {{ skill.name }}
@@ -279,9 +279,9 @@ const handleDeleteProfile = async () => {
             </div>
 
             <div v-if="profile.experience?.length && profile.experience[0]">
-              <h3 class="font-bold text-gray-500 uppercase text-xs tracking-widest mb-2">Esperienze</h3>
+              <h3 class="font-bold text-gray-400 uppercase text-xs tracking-widest mb-2">Esperienze</h3>
               <ul class="list-disc list-inside space-y-1">
-                <li v-for="exp in profile.experience" :key="exp" class="text-gray-700">{{ exp }}</li>
+                <li v-for="exp in profile.experience" :key="exp" class="text-gray-500">{{ exp }}</li>
               </ul>
             </div>
           </div>
@@ -320,8 +320,8 @@ const handleDeleteProfile = async () => {
 
       <div class="modal-action">
         <button @click="isDeleteModalOpen = false" class="btn btn-ghost" :disabled="isDeleting">Annulla</button>
-        <button @click="handleDeleteProfile" 
-                class="btn btn-error" 
+        <button @click="handleDeleteProfile"
+                class="btn btn-error"
                 :disabled="!confirmPassword || !confirmCheckbox || isDeleting">
           <span v-if="isDeleting" class="loading loading-spinner"></span>
           Elimina Definitivamente

@@ -14,7 +14,7 @@
       </div>
 
       <h1 class="text-4xl font-bold mb-2 text-primary">Informativa sulla Privacy</h1>
-      <p class="text-sm text-gray-500 mb-8">Versione: v1.0 | Ultimo aggiornamento: {{ new Date().toLocaleDateString() }}</p>
+      <p class="text-sm text-gray-500 mb-8">Versione: v1.0 | Ultimo aggiornamento: 15/02/2026</p>
 
       <div class="space-y-6 text-base-content/80">
         <section>

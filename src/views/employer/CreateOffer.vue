@@ -40,10 +40,10 @@ const isTitleValid = computed(() => form.value.position.length >= 10 && form.val
 const isDescriptionValid = computed(() => form.value.description.length >= 50 && form.value.description.length <= 2000);
 
 const isFormValid = computed(() => {
-  return isTitleValid.value && 
-         isDescriptionValid.value && 
-         form.value.workHours && 
-         form.value.workLocation && 
+  return isTitleValid.value &&
+         isDescriptionValid.value &&
+         form.value.workHours &&
+         form.value.workLocation &&
          form.value.contactMethod;
 });
 
@@ -55,11 +55,11 @@ const selectedSkillNames = computed(() => {
 
 const handlePublish = async () => {
   if (!isFormValid.value) return;
-  
+
   loading.value = true;
   try {
     const res = await axios.post('/offers/create', form.value);
-    
+
     alert("Offerta pubblicata con successo!");
     router.push('/dashboard/employer');
   } catch (err) {
@@ -81,23 +81,23 @@ const handlePublish = async () => {
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      
+
       <div class="lg:col-span-2 space-y-6">
-        
+
         <div class="card bg-base-100 shadow-md border border-base-200">
           <div class="card-body">
             <h2 class="card-title text-secondary">1. Informazioni Base</h2>
-            
+
             <div class="form-control w-full">
               <label class="label font-bold">Titolo Posizione <span class="text-error">*</span></label>
-              <input v-model="form.position" type="text" placeholder="Es. Cameriere per weekend" class="input input-bordered" 
+              <input v-model="form.position" type="text" placeholder="Es. Cameriere per weekend" class="input input-bordered"
                      :class="{'input-error': form.position && !isTitleValid}" />
               <label class="label-text-alt text-right">{{ form.position.length }}/100</label>
             </div>
 
             <div class="form-control w-full">
               <label class="label font-bold">Descrizione Ruolo <span class="text-error">*</span></label>
-              <textarea v-model="form.description" class="textarea textarea-bordered h-32" 
+              <textarea v-model="form.description" class="textarea textarea-bordered h-32"
                         placeholder="Descrivi i compiti e l'ambiente di lavoro..."
                         :class="{'textarea-error': form.description && !isDescriptionValid}"></textarea>
               <label class="label-text-alt text-right">{{ form.description.length }}/2000</label>
@@ -114,7 +114,7 @@ const handlePublish = async () => {
           <div class="card-body">
             <h2 class="card-title text-secondary">2. Competenze Richieste</h2>
             <p class="text-sm text-gray-500 mb-2">Seleziona le competenze che il candidato ideale dovrebbe possedere.</p>
-            
+
             <div class="form-control">
               <label class="label font-bold">Skills</label>
               <select v-model="form.desiredSkills" multiple class="select select-bordered h-40 focus:ring-2">
@@ -131,17 +131,17 @@ const handlePublish = async () => {
           <div class="card-body">
             <h2 class="card-title text-secondary">3. Condizioni e Contatti</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              
+
               <div class="form-control">
                 <label class="label font-bold">Orario <span class="text-error">*</span></label>
                 <input v-model="form.workHours" type="text" placeholder="Es. 15-20 ore/sett" class="input input-bordered" />
               </div>
-              
+
               <div class="form-control">
                 <label class="label font-bold">Retribuzione</label>
                 <input v-model="form.salary" type="text" placeholder="Es. 10€/ora o 800€ mensili" class="input input-bordered" />
               </div>
-              
+
               <div class="form-control">
                 <label class="label font-bold">Tipo Contratto</label>
                 <select v-model="form.contractType" class="select select-bordered">
@@ -156,7 +156,7 @@ const handlePublish = async () => {
                 <label class="label font-bold">Durata (Opzionale)</label>
                 <input v-model="form.contractDuration" type="text" placeholder="Es. 3 mesi" class="input input-bordered" />
               </div>
-              
+
               <div class="form-control md:col-span-2">
                 <label class="label font-bold">Modalità Contatto <span class="text-error">*</span></label>
                 <input v-model="form.contactMethod" type="text" placeholder="Email o Telefono per ricevere candidature" class="input input-bordered" />
@@ -183,7 +183,7 @@ const handlePublish = async () => {
                {{ form.workHours ? '✓' : '○' }} Orario indicato
             </li>
           </ul>
-          
+
           <div class="flex flex-col gap-2">
             <button @click="showPreview = true" class="btn btn-outline btn-white w-full">Anteprima</button>
             <button @click="handlePublish" class="btn btn-primary w-full shadow-lg" :disabled="!isFormValid || loading">
@@ -198,7 +198,7 @@ const handlePublish = async () => {
     <dialog :class="{'modal modal-open': showPreview}" class="modal">
       <div class="modal-box max-w-3xl">
         <h3 class="font-bold text-2xl mb-4 border-b pb-2">Anteprima Offerta</h3>
-        
+
         <div class="py-4">
           <div class="badge badge-outline mb-2">Nuova Offerta</div>
           <h1 class="text-3xl font-extrabold text-primary break-words">{{ form.position || 'Titolo non inserito' }}</h1>
@@ -206,7 +206,7 @@ const handlePublish = async () => {
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
             {{ form.workLocation }}
           </p>
-          
+
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6 bg-base-200 p-4 rounded-lg">
             <div><p class="text-xs uppercase opacity-60 font-bold">Orario</p><p class="font-semibold">{{ form.workHours }}</p></div>
             <div><p class="text-xs uppercase opacity-60 font-bold">Paga</p><p class="font-semibold">{{ form.salary || 'N/D' }}</p></div>

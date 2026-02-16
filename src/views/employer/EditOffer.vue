@@ -46,7 +46,7 @@ onMounted(async () => {
       contactMethod: offerData.contactMethod,
       contractDuration: offerData.contractDuration || ''
     };
-    
+
     originalData.value = JSON.stringify(form.value);
 
   } catch (err) {
@@ -66,9 +66,9 @@ const hasUnsavedChanges = computed(() => {
 });
 
 const isFormValid = computed(() => {
-  return isTitleValid.value && 
-         isDescriptionValid.value && 
-         form.value.workHours && 
+  return isTitleValid.value &&
+         isDescriptionValid.value &&
+         form.value.workHours &&
          form.value.workLocation &&
          form.value.contactMethod;
 });
@@ -98,13 +98,13 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', handleBeforeUnl
 
 const handleUpdate = async () => {
   if (!isFormValid.value || !hasUnsavedChanges.value) return;
-  
+
   saving.value = true;
   try {
     await axios.put(`/offers/${route.params.id}`, form.value);
-    
+
     originalData.value = JSON.stringify(form.value);
-    
+
     alert("Modifiche salvate con successo!");
     router.push('/dashboard/employer');
   } catch (err) {
@@ -124,7 +124,7 @@ const handleUpdate = async () => {
       <span class="loading loading-ring loading-lg text-primary"></span>
       <p class="mt-4 text-gray-500">Caricamento offerta...</p>
     </div>
-    
+
     <div v-else>
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-4">
@@ -143,7 +143,7 @@ const handleUpdate = async () => {
         <div class="lg:col-span-2 space-y-6">
           <div class="card bg-base-100 shadow-xl border border-base-200">
             <div class="card-body gap-6">
-              
+
               <div class="form-control w-full">
                 <label class="label font-bold text-gray-700">Titolo Posizione <span class="text-error">*</span></label>
                 <input v-model="form.position" type="text" class="input input-bordered" :class="{'input-error': !isTitleValid}" />
@@ -209,12 +209,12 @@ const handleUpdate = async () => {
             <h3 class="font-bold text-lg mb-4">Azioni</h3>
             <div class="flex flex-col gap-3">
               <button @click="showPreview = true" class="btn btn-outline w-full">Anteprima Modifiche</button>
-              
+
               <button @click="handleUpdate" class="btn btn-primary w-full" :disabled="!hasUnsavedChanges || !isFormValid || saving">
                 <span v-if="saving" class="loading loading-spinner"></span>
                 Salva Modifiche
               </button>
-              
+
               <router-link to="/dashboard/employer" class="btn btn-ghost w-full">Annulla</router-link>
             </div>
              <div class="mt-4 text-xs text-gray-500 text-center" v-if="hasUnsavedChanges">
@@ -228,12 +228,12 @@ const handleUpdate = async () => {
     <dialog :class="{'modal modal-open': showPreview}" class="modal">
       <div class="modal-box max-w-3xl">
         <h3 class="font-bold text-2xl mb-4 border-b pb-2">Anteprima Modifiche</h3>
-        
+
         <div class="py-4">
           <div class="badge badge-warning mb-2">In Modifica</div>
           <h1 class="text-3xl font-extrabold text-primary break-words">{{ form.position || 'Titolo non inserito' }}</h1>
           <p class="text-gray-500 mt-1 flex items-center gap-1">📍 {{ form.workLocation }}</p>
-          
+
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6 bg-base-200 p-4 rounded-lg">
             <div><p class="text-xs uppercase opacity-60 font-bold">Orario</p><p class="font-semibold">{{ form.workHours }}</p></div>
             <div><p class="text-xs uppercase opacity-60 font-bold">Paga</p><p class="font-semibold">{{ form.salary || 'N/D' }}</p></div>
@@ -258,7 +258,7 @@ const handleUpdate = async () => {
 
         <div class="modal-action border-t pt-4">
           <button @click="showPreview = false" class="btn">Torna alla modifica</button>
-          
+
           <button @click="handleUpdate" class="btn btn-primary px-8" :disabled="!isFormValid || saving || !hasUnsavedChanges">
              <span v-if="saving" class="loading loading-spinner"></span>
              Salva Modifiche

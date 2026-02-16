@@ -20,11 +20,11 @@ onMounted(async () => {
 
   try {
     const response = await axios.get(`/auth/verify-email?token=${token}`);
-    
+
     if (response.data.success) {
       status.value = 'success';
       message.value = 'Email verificata con successo! Verrai reindirizzato al login...';
-      
+
       // Reindirizza al login dopo 3 secondi
       setTimeout(() => {
         router.push('/');
@@ -41,7 +41,7 @@ onMounted(async () => {
   <div class="hero min-h-screen bg-base-200">
     <div class="hero-content text-center">
       <div class="max-w-md card bg-base-100 shadow-xl p-8">
-        
+
         <div v-if="status === 'loading'" class="flex flex-col items-center gap-4">
           <span class="loading loading-spinner loading-lg text-primary"></span>
           <p class="text-xl font-medium">{{ message }}</p>

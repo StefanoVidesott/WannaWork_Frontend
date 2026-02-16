@@ -14,18 +14,18 @@ const loading = ref(false);
 const handleLogin = async () => {
   loading.value = true;
   errorMsg.value = '';
-  
+
   try {
     const res = await auth.login(email.value, password.value);
 
     console.log(res)
-    
+
     if (res.userType === 'Student') {
       router.push('/dashboard/student');
     } else {
       router.push('/dashboard/employer');
     }
-    
+
   } catch (err) {
     errorMsg.value = err;
   } finally {
@@ -41,7 +41,7 @@ const handleLogin = async () => {
         <h1 class="text-5xl font-bold">WannaWork</h1>
         <p class="py-6">Accedi per gestire il tuo futuro professionale o trovare nuovi talenti.</p>
       </div>
-      
+
       <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
         <form @submit.prevent="handleLogin" class="card-body">
           <div v-if="errorMsg" class="alert alert-error mb-4">

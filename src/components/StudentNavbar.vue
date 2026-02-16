@@ -19,10 +19,10 @@ const handleLogout = () => {
 
 <template>
   <div class="navbar bg-base-100 shadow-md px-4 md:px-8 mb-8 sticky top-0 z-50">
-    
+
     <div class="flex-1">
       <router-link to="/dashboard/student" class="text-xl font-bold text-primary no-underline flex items-center gap-2">
-        WannaWork 
+        WannaWork
         <span class="badge badge-ghost badge-sm font-normal">Student</span>
       </router-link>
     </div>
@@ -37,7 +37,7 @@ const handleLogout = () => {
 
     <div class="flex-none ml-4">
       <div class="dropdown dropdown-end">
-        
+
         <label tabindex="0" class="btn btn-ghost btn-circle avatar transition-transform hover:scale-105">
           <div class="w-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
             <img :src="avatarUrl" alt="Avatar Utente" />
@@ -45,7 +45,7 @@ const handleLogout = () => {
         </label>
 
         <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-lg bg-base-100 rounded-box w-52 border border-base-200">
-          
+
           <li class="menu-title px-4 py-2 text-gray-500">
             {{ auth.user?.name || 'Studente' }}
           </li>
@@ -53,7 +53,7 @@ const handleLogout = () => {
           <li class="md:hidden"><router-link to="/dashboard/student">Offerte</router-link></li>
           <li class="md:hidden"><router-link to="/dashboard/student/applications">Candidature</router-link></li>
           <li class="md:hidden"><router-link to="/dashboard/student/profile">Profilo</router-link></li>
-          
+
           <div class="divider my-1 md:hidden"></div>
 
           <li>

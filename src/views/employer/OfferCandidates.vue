@@ -17,7 +17,7 @@ const fetchCandidates = async () => {
   try {
     const response = await axios.get(`/offers/${offerId}/candidates`);
     candidates.value = response.data.data;
-    offerDetails.value = response.data.offer; 
+    offerDetails.value = response.data.offer;
   } catch (err) {
     console.error("Errore recupero candidati:", err);
     errorMsg.value = err.response?.data?.message || "Impossibile caricare la lista dei candidati.";
@@ -39,7 +39,7 @@ onMounted(fetchCandidates);
     <EmployerNavbar />
 
     <div class="container mx-auto px-4 max-w-5xl mt-8">
-      
+
       <div class="mb-8">
         <button @click="router.push('/dashboard/employer')" class="btn btn-ghost btn-sm mb-4 px-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
@@ -78,11 +78,11 @@ onMounted(fetchCandidates);
             </thead>
             <tbody>
               <tr v-for="candidate in candidates" :key="candidate._id" class="hover transition-colors">
-                
+
                 <td>
                   <div class="flex items-center gap-4">
-                    
-                    <div class="avatar transition-transform hover:scale-105 cursor-pointer" @click="router.push(`/dashboard/employer/profile/${candidate.profileId}`)">
+
+                    <div class="avatar transition-transform hover:scale-105 cursor-pointer" @click="router.push(`/dashboard/candidate/${candidate.profileId}`)">
                       <div class="w-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
                         <img :src="getAvatarUrl(candidate.studentName, candidate.studentSurname)" :alt="`Avatar di ${candidate.studentName}`" />
                       </div>
@@ -103,9 +103,9 @@ onMounted(fetchCandidates);
                 <td>
                   <div class="flex flex-wrap gap-1">
                     <span v-if="candidate.skills.length === 0" class="text-gray-400 text-xs italic">Nessuna indicata</span>
-                    <span 
-                      v-for="(skill, index) in candidate.skills.slice(0, 3)" 
-                      :key="index" 
+                    <span
+                      v-for="(skill, index) in candidate.skills.slice(0, 3)"
+                      :key="index"
                       class="badge badge-sm badge-outline badge-secondary"
                     >
                       {{ skill.name }}
@@ -117,8 +117,8 @@ onMounted(fetchCandidates);
                 </td>
 
                 <td class="text-right">
-                  <router-link 
-                    :to="`/dashboard/candidate/${candidate.profileId}`" 
+                  <router-link
+                    :to="`/dashboard/candidate/${candidate.profileId}`"
                     class="btn btn-sm btn-primary"
                   >
                     Vedi Profilo

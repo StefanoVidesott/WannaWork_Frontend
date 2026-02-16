@@ -26,15 +26,15 @@ axios.interceptors.response.use(
     const isLoginRequest = error.config.url && error.config.url.includes('/auth/login');
 
     if (
-      error.response && 
-      (error.response.status === 401 || error.response.status === 403) && 
-      !isLoginRequest 
+      error.response &&
+      (error.response.status === 401 || error.response.status === 403) &&
+      !isLoginRequest
     ) {
       const authStore = useAuthStore();
       authStore.logout();
       router.push('/');
     }
-    
+
     return Promise.reject(error);
   }
 );
