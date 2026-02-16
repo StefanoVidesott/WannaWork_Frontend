@@ -34,7 +34,11 @@ const handleLogout = () => {
             Le mie Offerte
           </router-link>
         </li>
-        </ul>
+
+        <li>
+          <a class="disabled text-base-content/50 cursor-not-allowed" title="Funzionalità non ancora implementata">Candidati preferiti</a>
+        </li>
+      </ul>
     </div>
 
     <div class="flex-none ml-4">
@@ -54,6 +58,9 @@ const handleLogout = () => {
 
           <li class="md:hidden"><router-link to="/dashboard/employer">Le mie Offerte</router-link></li>
           <li class="md:hidden"><router-link to="/dashboard/employer/offers/create">Pubblica Offerta</router-link></li>
+          <li class="md:hidden">
+            <a class="disabled text-base-content/50">Candidati preferiti (WIP)</a>
+          </li>
 
           <div class="divider my-1"></div>
 

@@ -11,7 +11,7 @@
   </defs>
 
   <path d="M40 56 L 95 196 L 150 56 Z" fill="url(#grad_left)" opacity="0.9" />
-  
+
   <path d="M106 56 L 161 196 L 216 56 Z" fill="url(#grad_right)" opacity="0.9" style="mix-blend-mode: multiply;" />
-  
+
 </svg>

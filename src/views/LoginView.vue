@@ -18,8 +18,6 @@ const handleLogin = async () => {
   try {
     const res = await auth.login(email.value, password.value);
 
-    console.log(res)
-
     if (res.userType === 'Student') {
       router.push('/dashboard/student');
     } else {
@@ -35,44 +33,55 @@ const handleLogin = async () => {
 </script>
 
 <template>
-  <div class="hero min-h-screen bg-base-200">
-    <div class="hero-content flex-col lg:flex-row-gap-8">
-      <div class="text-center lg:text-left px-8">
-        <h1 class="text-5xl font-bold">WannaWork</h1>
-        <p class="py-6">Accedi per gestire il tuo futuro professionale o trovare nuovi talenti.</p>
-      </div>
+  <div class="min-h-screen bg-base-200 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
 
-      <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-        <form @submit.prevent="handleLogin" class="card-body">
-          <div v-if="errorMsg" class="alert alert-error mb-4">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md text-center mb-8 flex flex-col items-center">
+
+      <img src="/logo.svg" alt="WannaWork Logo" class="h-24 w-24 mb-6 drop-shadow-md hover:scale-105 transition-transform duration-300" />
+
+      <h1 class="text-5xl font-extrabold text-primary tracking-tight">WannaWork</h1>
+      <p class="mt-4 text-lg text-gray-500 px-4">Accedi per gestire il tuo futuro professionale o trovare nuovi talenti.</p>
+    </div>
+
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+      <div class="card bg-base-100 shadow-2xl border border-base-300">
+
+        <form @submit.prevent="handleLogin" class="card-body p-8 space-y-4">
+
+          <div v-if="errorMsg" class="alert alert-error mb-2">
             <span>{{ errorMsg }}</span>
           </div>
 
           <div class="form-control">
-            <label class="label"><span class="label-text">Email</span></label>
-            <input v-model="email" type="email" placeholder="email@esempio.it" class="input input-bordered" required />
+            <label class="label pb-2 justify-center">
+              <span class="label-text font-semibold text-base">Email</span>
+            </label>
+            <input v-model="email" type="email" placeholder="email@esempio.it" class="input input-bordered w-full" required />
           </div>
 
           <div class="form-control">
-            <label class="label"><span class="label-text">Password</span></label>
-            <input v-model="password" type="password" placeholder="••••••••••••" class="input input-bordered" required />
-            <label class="label">
-              <a href="#" class="label-text-alt link link-hover text-primary">Password dimenticata?</a>
+            <label class="label pb-2 justify-center">
+              <span class="label-text font-semibold text-base">Password</span>
+            </label>
+            <input v-model="password" type="password" placeholder="••••••••••••" class="input input-bordered w-full" required />
+
+            <label class="label mt-2 justify-center">
+              <a href="#" class="label-text-alt link link-hover text-primary font-medium">Password dimenticata?</a>
             </label>
           </div>
 
-          <div class="form-control mt-6 gap-2">
-            <button class="btn btn-primary" :disabled="loading">
+          <div class="form-control mt-4 gap-3">
+            <button class="btn btn-primary w-full shadow-md" :disabled="loading">
               <span v-if="loading" class="loading loading-spinner"></span>
               Login
             </button>
-            <div class="divider">oppure</div>
-            <div class="card-actions">
-              <router-link to="/register" class="btn btn-secondary">Iscriviti Ora</router-link>
-            </div>
+            <div class="divider text-gray-400 text-sm m-4">oppure</div>
+            <router-link to="/register" class="btn btn-outline w-full">Iscriviti Ora</router-link>
           </div>
+
         </form>
       </div>
     </div>
+
   </div>
 </template>

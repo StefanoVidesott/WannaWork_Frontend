@@ -30,7 +30,17 @@ const handleLogout = () => {
     <div class="flex-none hidden md:block">
       <ul class="menu menu-horizontal px-1 gap-1">
         <li><router-link to="/dashboard/student" active-class="active font-bold">Offerte</router-link></li>
+
+        <li>
+          <a class="disabled text-base-content/50 cursor-not-allowed" title="Funzionalità non ancora implementata">Ricerca offerte</a>
+        </li>
+
         <li><router-link to="/dashboard/student/applications" active-class="active font-bold">Le mie Candidature</router-link></li>
+
+        <li>
+          <a class="disabled text-base-content/50 cursor-not-allowed" title="Funzionalità non ancora implementata">Offerte preferite</a>
+        </li>
+
         <li><router-link to="/dashboard/student/profile" active-class="active font-bold">Profilo Disponibilità</router-link></li>
       </ul>
     </div>
@@ -44,17 +54,23 @@ const handleLogout = () => {
           </div>
         </label>
 
-        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-lg bg-base-100 rounded-box w-52 border border-base-200">
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-lg bg-base-100 rounded-box w-56 border border-base-200">
 
-          <li class="menu-title px-4 py-2 text-gray-500">
+          <li class="menu-title px-4 py-2 text-gray-500 font-bold">
             {{ auth.user?.name || 'Studente' }}
           </li>
 
           <li class="md:hidden"><router-link to="/dashboard/student">Offerte</router-link></li>
-          <li class="md:hidden"><router-link to="/dashboard/student/applications">Candidature</router-link></li>
-          <li class="md:hidden"><router-link to="/dashboard/student/profile">Profilo</router-link></li>
+          <li class="md:hidden">
+            <a class="disabled text-base-content/50">Ricerca offerte (WIP)</a>
+          </li>
+          <li class="md:hidden"><router-link to="/dashboard/student/applications">Le mie Candidature</router-link></li>
+          <li class="md:hidden">
+            <a class="disabled text-base-content/50">Offerte preferite (WIP)</a>
+          </li>
+          <li class="md:hidden"><router-link to="/dashboard/student/profile">Profilo Disponibilità</router-link></li>
 
-          <div class="divider my-1 md:hidden"></div>
+          <div class="divider my-1"></div>
 
           <li>
             <button @click="handleLogout" class="text-error font-medium hover:bg-error hover:text-white transition-colors">
